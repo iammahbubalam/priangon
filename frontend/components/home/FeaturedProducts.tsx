@@ -68,9 +68,9 @@ export function FeaturedProducts({ title = "Featured Products", products }: Feat
 
   return (
     <section className="py-20 bg-white">
-      <div className="max-w-[1800px] mx-auto px-12 md:px-16 relative">
+      <div className="max-w-[1800px] mx-auto px-0 md:px-16 relative">
         {/* Simple Centered Header */}
-        <div className="w-full flex items-center justify-center mb-12">
+        <div className="w-full flex items-center justify-center mb-8 md:mb-12">
           <h2 className="text-xl md:text-2xl font-sans font-bold text-black capitalize">
             {title}
           </h2>
@@ -89,7 +89,7 @@ export function FeaturedProducts({ title = "Featured Products", products }: Feat
             {extendedProducts.map((product, idx) => (
               <div
                 key={`${product.id}-${idx}`}
-                className="px-3 md:px-5"
+                className="px-1 md:px-5"
                 style={{ flex: `0 0 ${100 / itemsPerView}%` }}
               >
                 <ProductCard product={product} index={idx} />
@@ -100,20 +100,32 @@ export function FeaturedProducts({ title = "Featured Products", products }: Feat
           {/* Left Arrow */}
           <button
             onClick={prev}
-            className="absolute left-0 top-[40%] -translate-y-1/2 w-10 h-10 bg-[#222222] text-white flex items-center justify-center z-10 hover:bg-black transition-colors"
+            className="absolute left-0 top-[40%] -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 bg-[#222222] text-white flex items-center justify-center z-10 hover:bg-black transition-colors"
             aria-label="Previous products"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
           </button>
 
           {/* Right Arrow */}
           <button
             onClick={next}
-            className="absolute right-0 top-[40%] -translate-y-1/2 w-10 h-10 bg-[#222222] text-white flex items-center justify-center z-10 hover:bg-black transition-colors"
+            className="absolute right-0 top-[40%] -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 bg-[#222222] text-white flex items-center justify-center z-10 hover:bg-black transition-colors"
             aria-label="Next products"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
           </button>
+        </div>
+
+        {/* Mobile Dots Indicator */}
+        <div className="flex md:hidden items-center justify-center gap-1.5 mt-6">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              className={`h-1.5 rounded-full transition-all ${
+                Math.abs(currentIndex % 5) === i ? "w-6 bg-[#2a2a22]" : "w-1.5 bg-[#9ca3af]"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

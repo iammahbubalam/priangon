@@ -17,17 +17,13 @@ export function MasonryCategories({ categories }: MasonryCategoriesProps) {
   return (
     <section className="py-24 bg-white border-b border-accent-subtle">
       <div className="max-w-[1800px] mx-auto px-4">
-        {/* Production-Style Header with Divider Lines */}
-        <div className="w-full flex items-center justify-center mb-10 relative">
-          {/* Stylish Fading Divider Line */}
-          <div className="absolute left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-black/20 to-transparent top-1/2 -translate-y-1/2" />
-          
-          {/* Centered Text with background to break the line */}
-          <div className="relative z-10 bg-white px-6">
-            <h2 className="text-xs md:text-sm font-sans font-bold tracking-[0.4em] text-black uppercase">
-              Top Categories
-            </h2>
-          </div>
+        {/* Strict Mobile Match Header */}
+        <div className="flex items-center justify-center w-full mb-8">
+          <div className="h-[1.5px] bg-gradient-to-l from-black/80 to-transparent w-16 md:w-32"></div>
+          <h2 className="px-4 text-[13px] md:text-sm font-sans font-medium tracking-[0.4em] text-black uppercase whitespace-nowrap">
+            Top Categories
+          </h2>
+          <div className="h-[1.5px] bg-gradient-to-r from-black/80 to-transparent w-16 md:w-32"></div>
         </div>
 
 

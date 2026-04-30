@@ -8,6 +8,9 @@ import { WishlistButton } from "@/components/common/WishlistButton";
 import { motion } from "framer-motion";
 
 import { analytics } from "@/lib/gtm";
+import { useCart } from "@/context/CartContext";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 interface ProductCardProps {
   product: Product;
@@ -18,6 +21,10 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, index, priority = false, listName, listId }: ProductCardProps) {
+  const { addToCart, toggleCart } = useCart();
+  const router = useRouter();
+  const [isAdding, setIsAdding] = useState(false);
+
   // Discount
   const hasDiscount =
     product.salePrice && product.salePrice < product.basePrice;
@@ -38,6 +45,30 @@ export function ProductCard({ product, index, priority = false, listName, listId
       item_list_id: listId,
       item_list_name: listName,
     }, listId, listName);
+  };
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (isAdding) return;
+
+    setIsAdding(true);
+
+    // If the product has variants, automatically select the first one
+    // to allow direct adding from the product card as requested.
+    let selectedVariantId = undefined;
+    if (product.variants && product.variants.length > 0) {
+      selectedVariantId = product.variants[0].id;
+    }
+
+    addToCart(product, selectedVariantId);
+    
+    // Simulate loading state briefly before opening cart
+    setTimeout(() => {
+      setIsAdding(false);
+      toggleCart();
+    }, 400);
   };
 
   const isOutOfStock =
@@ -112,6 +143,16 @@ export function ProductCard({ product, index, priority = false, listName, listId
           product={product}
           className="absolute top-3 right-3 z-20 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm"
         />
+
+        {/* Add to Cart Hover Button (Persistent on Mobile) */}
+        {!isOutOfStock && (
+          <button
+            onClick={handleAddToCart}
+            className="absolute bottom-0 left-0 w-full bg-black md:bg-[#282a24] text-white py-2 md:py-3.5 text-center text-[12px] md:text-[13px] font-bold md:uppercase translate-y-0 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-20 shadow-lg md:hover:bg-black"
+          >
+            {isAdding ? "Adding..." : "Add to cart"}
+          </button>
+        )}
       </div>
 
       {/* Product Info - Clean & Centered */}
