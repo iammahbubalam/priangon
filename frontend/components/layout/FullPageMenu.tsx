@@ -197,6 +197,7 @@ export function FullPageMenu({
                                             src={hoveredImage}
                                             alt="Featured"
                                             fill
+                                            sizes="(max-width: 1024px) 100vw, 600px"
                                             className="object-cover object-center"
                                             priority
                                         />

@@ -52,8 +52,8 @@ export function ProductCard({ product, index, priority = false, listName, listId
       className="group relative block w-full"
     >
       {/* Image Container - Taller Aspect Ratio [3/4] for Fashion */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-canvas">
-        <Link href={`/product/${product.slug}`} className="block h-full w-full" onClick={handleSelect}>
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-zinc-100">
+        <Link href={`/product/${product.slug}`} className="relative block h-full w-full" onClick={handleSelect}>
           <Image
             src={product.images?.[0] || "/placeholder.jpg"}
             alt={product.name}
@@ -115,33 +115,28 @@ export function ProductCard({ product, index, priority = false, listName, listId
       </div>
 
       {/* Product Info - Clean & Centered */}
-      <div className="pt-4 text-center">
-        {/* Category */}
-        <p className="text-[10px] uppercase tracking-[0.2em] text-primary/50 mb-1">
-          {product.categories?.[0]?.name || "Collection"}
-        </p>
-
+      <div className="pt-4 text-center px-2">
         {/* Title */}
         <Link href={`/product/${product.slug}`} onClick={handleSelect}>
-          <h3 className="text-base font-serif font-medium text-gray-900 group-hover:text-[#D4AF37] transition-colors line-clamp-1 mb-1 px-2">
+          <h3 className="text-xs font-sans text-black hover:text-[#D4AF37] transition-colors line-clamp-3 mb-2 leading-relaxed">
             {product.name}
           </h3>
         </Link>
 
         {/* Price */}
-        <div className="flex items-center justify-center gap-3 text-sm">
+        <div className="flex items-center justify-center gap-2 text-xs">
           {hasDiscount ? (
             <>
-              <span className="text-primary/50 line-through text-xs font-light">
-                ৳{product.basePrice.toLocaleString()}
+              <span className="text-primary/50 line-through font-light">
+                Tk {product.basePrice.toLocaleString()}
               </span>
-              <span className="text-black font-semibold">
-                ৳{product.salePrice?.toLocaleString()}
+              <span className="text-black font-bold">
+                Tk {product.salePrice?.toLocaleString()}
               </span>
             </>
           ) : (
-            <span className="text-black font-medium">
-              ৳{product.basePrice.toLocaleString()}
+            <span className="text-black font-bold">
+              Tk {product.basePrice.toLocaleString()}
             </span>
           )}
         </div>

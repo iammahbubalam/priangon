@@ -29,14 +29,18 @@ export default async function Home() {
       {/* SECTION 1: Hero Slider (includes announcement ticker) */}
       <HeroCinematic slides={slides} />
 
-      {/* SECTION 2: New Arrivals / Featured Products */}
-      <FeaturedProducts products={products} />
-
-      {/* SECTION 3: Shop by Category */}
+      {/* SECTION 2: Top Categories */}
       <MasonryCategories categories={categories} />
+
+      {/* SECTION 3: New Arrivals */}
+      <FeaturedProducts title="New Arrivals" products={products} />
 
       {/* SECTION 4: Featured Collections */}
       <FeaturedCollections collections={collections} />
+
+      {/* SECTION 5: Top Picks (Reusing FeaturedProducts) */}
+      {/* Reversing the array slightly just to give it a different look until a dedicated backend endpoint is made */}
+      <FeaturedProducts title="Top Picks" products={[...products].reverse()} />
     </div>
   );
 }
