@@ -90,7 +90,7 @@ export default async function RootLayout({
           <Suspense fallback={null}>
             <MicrosoftClarity projectId={process.env.NEXT_PUBLIC_CLARITY_ID || ""} />
           </Suspense>
-          <IntroOverlay />
+          {/* <IntroOverlay /> */}
           <Navbar
             categories={categories}
             collections={collections}
