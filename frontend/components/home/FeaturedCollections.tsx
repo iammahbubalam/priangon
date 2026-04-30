@@ -51,24 +51,16 @@ function FeaturedCollectionsContent({ collections }: FeaturedCollectionsProps) {
 
       <div className="max-w-[1800px] mx-auto px-4 relative z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20 px-4 md:px-8">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.4em] text-primary mb-6 block">
-              Curated Edits
-            </span>
-            <h2 className="font-serif text-5xl md:text-7xl text-primary leading-none">
-              The Collections
+        {/* Production-Style Header with Divider Lines */}
+        <div className="w-full flex items-center justify-center mb-10 relative">
+          {/* Stylish Fading Divider Line */}
+          <div className="absolute left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-black/20 to-transparent top-1/2 -translate-y-1/2" />
+          
+          {/* Centered Text with background to break the line */}
+          <div className="relative z-10 bg-canvas px-6">
+            <h2 className="text-xs md:text-sm font-sans font-bold tracking-[0.4em] text-black uppercase">
+               The Collections
             </h2>
-          </div>
-
-          <div className="hidden md:block mb-2">
-            <Link
-              href="/collections"
-              className="group flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-primary hover:text-primary transition-colors"
-            >
-              View All
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-            </Link>
           </div>
         </div>
 

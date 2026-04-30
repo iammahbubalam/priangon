@@ -55,143 +55,94 @@ export function Navbar({ categories, collections, siteConfig }: NavbarProps) {
     <>
       <header
         className={clsx(
-          "print:hidden transition-all duration-300 ease-out",
-          isAdmin
-            ? "fixed top-0 left-0 right-0 z-50 bg-canvas py-2 border-b border-accent-subtle"
-            : clsx(
-              "fixed top-0 left-0 right-0 z-50",
-              isMenuOpen
-                ? "bg-transparent border-transparent py-6 md:py-2"
-                : clsx(
-                  "border-b",
-                  isScrolled
-                    ? "bg-canvas/95 backdrop-blur-md py-1 shadow-sm border-accent-subtle"
-                    : "bg-canvas/70 backdrop-blur-sm py-2 border-transparent"
-                )
-            ),
+          "sticky top-0 z-50 w-full print:hidden transition-all duration-300 ease-out border-b",
+          isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm py-2" : "bg-white py-4",
+          isAdmin && "border-accent-subtle bg-canvas"
         )}
       >
-        <Container className="flex items-center justify-between gap-4 md:gap-8 min-h-[42px]">
-          {/* 1. Menu Button - Left Aligned */}
-          <div className="flex-1 flex items-center">
-            <button
-              className="text-[10px] uppercase tracking-[0.15em] font-medium text-primary hover:text-black/60 transition-colors cursor-pointer"
-              onClick={() => setIsMenuOpen(!isMenuOpen)} // Toggle state
-              aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-            >
-              {isMenuOpen ? "CLOSE" : "MENU"}
-            </button>
-          </div>
-
-          {/* 2. Logo Section - Absolutely Centered */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
-            <Link href="/" className="cursor-pointer block">
-              <div className="relative h-8 w-40 md:h-10 md:w-48 lg:w-56 transition-all duration-300">
-                <Image
-                  src={isMenuOpen ? siteConfig.logoWhite : siteConfig.logo}
-                  alt={siteConfig.name}
-                  fill
-                  className="object-contain object-center"
-                  priority
-                />
-              </div>
+        <div className="w-full max-w-[1920px] mx-auto flex items-center justify-between gap-4 md:gap-12 px-6 lg:px-16">
+          {/* 1. Logo - Far Left (High Contrast Production Design) */}
+          <div className="flex-none">
+            <Link href="/" className="flex justify-center lg:justify-start cursor-pointer group">
+              <h1 className="text-2xl md:text-[32px] font-sans tracking-tight uppercase flex items-baseline leading-none">
+                <span className="font-black text-[#0f172a]">PRIYAN</span>
+                <span className="font-thin text-blue-600">GON</span>
+              </h1>
             </Link>
           </div>
 
-          {/* 3. Empty Center Space (to maintain 3 column flex layout) */}
-          <div className="hidden lg:block flex-1 pl-12">
-            {/* NavMenu removed. Using FullPageMenu instead. */}
+          {/* 2. Main Menu - Dynamic Categories from API */}
+          <nav className="hidden xl:flex items-center gap-8">
+            {categories.slice(0, 6).map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/category/${cat.slug}`}
+                className="text-[11px] font-bold tracking-[0.2em] text-primary hover:text-blue-600 transition-colors uppercase whitespace-nowrap"
+              >
+                {cat.name}
+              </Link>
+            ))}
+          </nav>
+
+          {/* 3. Search Bar - Center-Right */}
+          <div className="flex-1 max-w-lg hidden md:block">
+            <div className="relative group w-full">
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <Search className="h-4 w-4 text-primary/40" />
+              </div>
+              <input
+                type="text"
+                placeholder="SEARCH FOR ITEMS..."
+                className="w-full h-11 p-3 pl-11 pr-4 bg-zinc-100 border border-transparent focus:border-black focus:bg-white rounded-md text-[11px] font-bold tracking-widest placeholder:text-primary/30 transition-all duration-300 outline-none uppercase"
+              />
+            </div>
           </div>
 
-          {/* 4. Right Actions: Mobile "Shop" or Desktop Full Actions */}
-          <div className="flex-1 flex items-center justify-end">
-            {/* Desktop Full Actions Group */}
-            <div className="hidden lg:flex items-center gap-6">
-              {/* Shop CTA */}
-              <Link
-                href="/shop"
-                className="px-5 py-1.5 border border-accent-subtle rounded-full text-[10px] uppercase tracking-[0.15em] font-bold text-primary hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 cursor-pointer"
-              >
-                Shop
-              </Link>
-
-              {/* Vertical Divider */}
-              <div className="h-5 w-px bg-accent-subtle" />
-
-              {/* Icon Group */}
-              <div className="flex items-center gap-5">
-                <button
-                  className="text-primary/80 hover:text-primary transition-all duration-200 hover:scale-110 cursor-pointer"
-                  onClick={() => setIsSearchOpen(true)}
-                  title="Search"
-                >
-                  <Search className="w-[18px] h-[18px]" strokeWidth={2} />
-                </button>
-
-                {user?.isAdmin && (
-                  <Link
-                    href="/admin"
-                    className="text-primary/80 hover:text-primary transition-all duration-200 hover:scale-110 cursor-pointer"
-                    title="Admin Panel"
-                  >
-                    <Shield className="w-[18px] h-[18px]" strokeWidth={2} />
-                  </Link>
-                )}
-
-                <Link
-                  href="/wishlist"
-                  className="text-primary/80 hover:text-primary transition-all duration-200 hover:scale-110 cursor-pointer flex items-center relative"
-                  title="Wishlist"
-                >
-                  <Heart className="w-[18px] h-[18px]" strokeWidth={2} />
-                  {wishlistItems.length > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-500 text-white text-[9px] flex items-center justify-center rounded-full font-bold">
-                      {wishlistItems.length}
-                    </span>
-                  )}
-                </Link>
-
-                <button
-                  onClick={toggleCart}
-                  className="text-primary/80 hover:text-primary transition-all duration-200 relative hover:scale-110 cursor-pointer"
-                  title="Cart"
-                >
-                  <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={2} />
-                  {items.length > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[9px] flex items-center justify-center rounded-full font-bold">
-                      {items.length}
-                    </span>
-                  )}
-                </button>
-
-                <UserMenu />
+          {/* 4. Action Icons with Labels - Far Right */}
+          <div className="flex-none flex items-center justify-end gap-6 md:gap-8">
+            <Link href="/stores" className="hidden lg:flex flex-col items-center gap-1 group">
+              <div className="text-primary group-hover:-translate-y-1 transition-transform">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               </div>
+              <span className="text-[8px] font-bold text-primary tracking-[0.1em] uppercase">Stores</span>
+            </Link>
+
+            {/* Profile / User Menu */}
+            <div className="flex flex-col items-center gap-1">
+               <div className="hover:-translate-y-1 transition-transform">
+                 <UserMenu />
+               </div>
+               <span className="hidden lg:block text-[8px] font-bold text-primary tracking-[0.1em] uppercase pointer-events-none">Profile</span>
             </div>
 
-            {/* Mobile Actions: Wishlist + Shop */}
-            <div className="lg:hidden flex items-center gap-4">
-              <Link
-                href="/wishlist"
-                className="text-primary/70 hover:text-primary transition-all relative p-1"
-                title="Wishlist"
-              >
-                <Heart className="w-5 h-5" strokeWidth={2} />
-                {wishlistItems.length > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white border border-white">
+            {user?.isAdmin && (
+              <Link href="/admin" className="hidden lg:flex flex-col items-center gap-1 group">
+                 <Shield className="w-[18px] h-[18px] text-primary group-hover:-translate-y-1 transition-transform" />
+                 <span className="text-[8px] font-bold text-primary tracking-[0.1em] uppercase">Admin</span>
+              </Link>
+            )}
+
+            <Link href="/wishlist" className="flex flex-col items-center gap-1 group relative">
+               <Heart className="w-[18px] h-[18px] text-primary group-hover:-translate-y-1 transition-transform" />
+               <span className="hidden lg:block text-[8px] font-bold text-primary tracking-[0.1em] uppercase">Wishlist</span>
+               {wishlistItems.length > 0 && (
+                  <span className="absolute -top-2 -right-2 w-4 h-4 bg-red-500 text-white text-[9px] flex items-center justify-center rounded-full font-bold">
                     {wishlistItems.length}
                   </span>
-                )}
-              </Link>
+               )}
+            </Link>
 
-              <Link
-                href="/shop"
-                className="px-4 py-1.5 border border-accent-subtle rounded-full text-[10px] uppercase tracking-widest font-bold text-primary active:bg-primary active:text-white transition-all duration-300"
-              >
-                Shop
-              </Link>
-            </div>
+            <button onClick={toggleCart} className="flex flex-col items-center gap-1 group relative">
+               <ShoppingBag className="w-[18px] h-[18px] text-primary group-hover:-translate-y-1 transition-transform" />
+               <span className="hidden lg:block text-[8px] font-bold text-primary tracking-[0.1em] uppercase">Cart</span>
+               {items.length > 0 && (
+                  <span className="absolute -top-2 -right-2 w-4 h-4 bg-accent text-primary text-[9px] flex items-center justify-center rounded-full font-bold">
+                    {items.length}
+                  </span>
+               )}
+            </button>
           </div>
-        </Container>
+        </div>
       </header>
 
       {/* Full Page Interactive Menu */}

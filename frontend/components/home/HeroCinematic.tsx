@@ -16,6 +16,9 @@ export function HeroCinematic({ slides }: HeroCinematicProps) {
   const [current, setCurrent] = useState(0);
   const { isIntroComplete } = useIntro();
 
+  const next = () => setCurrent((prevIdx) => (prevIdx + 1) % slides.length);
+  const prev = () => setCurrent((prevIdx) => (prevIdx - 1 + slides.length) % slides.length);
+
   // Preload next image for performance
   useEffect(() => {
     if (slides.length > 1) {
@@ -64,8 +67,8 @@ export function HeroCinematic({ slides }: HeroCinematicProps) {
   const isDarkText = currentSlide.textColor === "black";
 
   return (
-    // Hero fits viewport exactly on desktop, half split on mobile
-    <section className="relative h-[50dvh] md:h-[100dvh] w-full overflow-hidden bg-primary">
+    // Hero redesigned for cinematic banner aspect ratio
+    <section className="relative h-[60dvh] md:h-[75dvh] min-h-[400px] w-full overflow-hidden bg-[#0A0A0A]">
       {/* Background Images with Ken Burns Effect */}
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
@@ -91,13 +94,6 @@ export function HeroCinematic({ slides }: HeroCinematicProps) {
                 priority
                 sizes="100vw"
               />
-              {/* Dynamic Overlay */}
-              <div
-                className="absolute inset-0 bg-primary transition-opacity duration-1000"
-                style={{
-                  opacity: (currentSlide.overlayOpacity || 30) / 100,
-                }}
-              />
             </motion.div>
           ) : (
             <div className="w-full h-full bg-primary" />
@@ -105,147 +101,110 @@ export function HeroCinematic({ slides }: HeroCinematicProps) {
         </motion.div>
       </AnimatePresence>
 
-      {/* Content Layer */}
-      <div
-        className={`absolute inset-0 z-10 flex flex-col justify-center px-6 transition-all duration-1000 ${alignClass}`}
-      >
+      {/* Content Layer - Redesigned to be CMS-driven and conditionally rendered */}
+      <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
         <AnimatePresence mode="wait">
           <motion.div
             key={current}
-            className={`w-full max-w-[95vw] md:max-w-6xl flex flex-col ${currentSlide.alignment === "left"
-              ? "items-start"
-              : currentSlide.alignment === "right"
-                ? "items-end"
-                : "items-center"
-              }`}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20, transition: { duration: 0.5 } }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            className="w-full max-w-[1400px] px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 items-center gap-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
           >
-            {/* Subtitle */}
-            {currentSlide.subtitle && (
-              <motion.span
-                className={`inline-block text-[10px] md:text-xs font-semibold uppercase tracking-[0.4em] mb-4 md:mb-6 whitespace-pre-line ${isDarkText ? "text-primary/80" : "text-canvas"
-                  }`}
-                initial={{ opacity: 0, letterSpacing: "0.2em" }}
-                animate={{ opacity: 1, letterSpacing: "0.4em" }}
-                transition={{ duration: 1.2, delay: 0.3 }}
-              >
-                {currentSlide.subtitle}
-              </motion.span>
-            )}
-
-            {/* Title */}
-            <h1
-              className={`font-serif text-3xl md:text-6xl lg:text-8xl leading-[1.1] mb-6 md:mb-8 opacity-90 whitespace-pre-line text-balance ${textClass}`}
-              style={{ textWrap: "balance" }}
+            {/* Left Column: Graphic Typography (Conditional) */}
+            <motion.div
+              className="flex flex-col items-start justify-center"
+              initial={{ x: -20, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
             >
-              {currentSlide.title}
-            </h1>
+              {currentSlide.subtitle && currentSlide.subtitle.trim() !== "" && (
+                <div className="relative z-10 flex flex-col pt-4">
+                  <h2 className="text-3xl md:text-5xl font-black text-white tracking-tighter">
+                    {currentSlide.subtitle}
+                  </h2>
+                </div>
+              )}
+            </motion.div>
 
-            {/* Description */}
-            {currentSlide.description && (
-              <p
-                className={`text-[10px] md:text-lg font-light w-full max-w-2xl leading-relaxed mb-8 md:mb-12 antialiased whitespace-pre-line ${isDarkText ? "text-primary/70" : "text-canvas/80"
-                  }`}
-              >
-                {currentSlide.description}
-              </p>
-            )}
+            {/* Center Column: Focus */}
+            <div className="hidden md:block" />
 
-            {/* CTA Button - Dynamic */}
-            <Link
-              href={currentSlide.buttonLink || "/shop"}
-              className={`group relative inline-flex items-center gap-3 px-6 py-3 md:px-8 md:py-4 text-[10px] md:text-xs uppercase tracking-[0.25em] transition-all duration-500 overflow-hidden border ${isDarkText
-                ? "border-accent-subtle hover:border-primary/60 text-primary bg-primary/5"
-                : "border-canvas/20 hover:border-canvas/60 text-canvas bg-canvas/10 backdrop-blur-md"
-                }`}
+            {/* Right Column: Branding / Title (Conditional) */}
+            <motion.div
+              className="flex flex-col items-end text-right"
+              initial={{ x: 20, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <span className="relative z-10">
-                {currentSlide.buttonText || "Discover"}
-              </span>
-              <div
-                className={`absolute inset-0 -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-500 ease-out ${isDarkText ? "bg-primary/10" : "bg-canvas/10"
-                  }`}
-              />
-            </Link>
+              <div className="flex flex-col items-end">
+                {currentSlide.title && currentSlide.title.trim() !== "" && (
+                   <h1 className="text-5xl md:text-8xl font-black tracking-tighter leading-none mb-4 text-white">
+                      {currentSlide.title}
+                   </h1>
+                )}
+                
+                {currentSlide.description && currentSlide.description.trim() !== "" && (
+                  <p className="text-sm md:text-xl font-bold tracking-[0.1em] text-white/90 uppercase">
+                    {currentSlide.description}
+                  </p>
+                )}
+
+                {/* Call to Action Button (Only if buttonText exists and is not 'EXPLORE') */}
+                {currentSlide.buttonText && 
+                 currentSlide.buttonText.trim() !== "" && 
+                 currentSlide.buttonText.toUpperCase() !== "EXPLORE" && (
+                  <Link
+                    href={currentSlide.buttonLink || "/shop"}
+                    className="mt-8 pointer-events-auto group relative px-8 py-3 bg-accent text-primary font-bold text-xs uppercase tracking-widest transition-all duration-300"
+                  >
+                    <span className="relative z-10">{currentSlide.buttonText}</span>
+                    <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                  </Link>
+                )}
+              </div>
+            </motion.div>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* Footer Navigation */}
-      <div className="absolute bottom-6 md:bottom-10 left-0 right-0 z-20 px-6 md:px-10 flex justify-between items-end pointer-events-none">
-        {/* Progress Bar Indicators */}
-        <div className="flex gap-4 pointer-events-auto">
-          {slides.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrent(idx)}
-              className="group relative h-10 w-10 flex items-center justify-center cursor-pointer"
-              aria-label={`Go to slide ${idx + 1}`}
-            >
-              <span
-                className={`block h-[1px] w-full transition-all duration-500 ${idx === current
-                  ? "bg-white opacity-100"
-                  : "bg-white/30 group-hover:bg-white/60"
-                  }`}
-              />
-            </button>
-          ))}
-        </div>
-
-        {/* Scroll Indicator - Fashion Rotating Badge */}
-        <motion.div
-          className="hidden md:flex items-center justify-center absolute bottom-12 right-12 z-30"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 1 }}
+      {/* Production-Style Navigation Arrows */}
+      <div className="absolute inset-y-0 left-0 right-0 z-40 flex items-center justify-between px-4 md:px-10 pointer-events-none">
+        <button
+          onClick={prev}
+          className="pointer-events-auto w-10 h-10 md:w-12 md:h-12 bg-[#212121] hover:bg-red-600 text-white flex items-center justify-center transition-colors duration-300 group"
+          aria-label="Previous slide"
         >
-          {/* Rotating Text Ring */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="w-24 h-24 relative drop-shadow-lg"
-          >
-            <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible">
-              <defs>
-                <path
-                  id="circlePath"
-                  d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
-                />
-              </defs>
-              <text className="text-[11px] font-serif uppercase tracking-[0.25em] fill-white font-medium">
-                <textPath xlinkHref="#circlePath">
-                  Scroll For More • Scroll For More •
-                </textPath>
-              </text>
-            </svg>
-          </motion.div>
-
-          {/* Center Arrow */}
-          <motion.div
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="white"
-              strokeWidth="1.5"
-              className="drop-shadow-md"
-            >
-              <path d="M12 4v16m0 0l-6-6m6 6l6-6" strokeLinecap="square" />
-            </svg>
-          </motion.div>
-        </motion.div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:-translate-x-1 transition-transform">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          onClick={next}
+          className="pointer-events-auto w-10 h-10 md:w-12 md:h-12 bg-[#212121] hover:bg-red-600 text-white flex items-center justify-center transition-colors duration-300 group"
+          aria-label="Next slide"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
       </div>
 
-      {/* L9: News Ticker at bottom of hero - overlaid */}
-      <div className="absolute bottom-0 left-0 right-0 z-30">
+      {/* Navigation Indicators */}
+      <div className="absolute bottom-28 left-0 right-0 z-20 flex justify-center gap-4 pointer-events-none">
+        {slides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setCurrent(idx)}
+            className={`pointer-events-auto w-2 h-2 rounded-full transition-all duration-300 ${idx === current ? "bg-accent w-8" : "bg-white/40 hover:bg-white/60"}`}
+            aria-label={`Go to slide ${idx + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* L9: Ticker at the bottom of Hero */}
+      <div className="absolute bottom-0 left-0 right-0 z-30 flex flex-col">
         <AnnouncementTicker />
       </div>
     </section>

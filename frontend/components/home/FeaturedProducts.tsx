@@ -16,21 +16,18 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
   return (
     <section className="py-32 bg-white border-t border-accent-subtle">
       <div className="max-w-[1600px] mx-auto px-6">
-        {/* Minimal Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="text-center mb-20"
-        >
-          <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary mb-4 block">
-            New Season
-          </span>
-          <h2 className="font-serif text-5xl md:text-6xl text-primary leading-none">
-            Latest Arrivals
-          </h2>
-        </motion.div>
+        {/* Production-Style Header with Divider Lines */}
+        <div className="w-full flex items-center justify-center mb-10 relative">
+          {/* Stylish Fading Divider Line */}
+          <div className="absolute left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-black/20 to-transparent top-1/2 -translate-y-1/2" />
+          
+          {/* Centered Text with background to break the line */}
+          <div className="relative z-10 bg-white px-6">
+            <h2 className="text-xs md:text-sm font-sans font-bold tracking-[0.4em] text-black uppercase">
+              Featured Products
+            </h2>
+          </div>
+        </div>
 
         {/* Product Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
