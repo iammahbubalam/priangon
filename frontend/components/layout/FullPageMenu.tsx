@@ -108,6 +108,7 @@ export function FullPageMenu({
                     <Link href="/category/combo" onClick={onClose} className="px-5 py-3.5 font-sans text-[13px] font-bold text-black tracking-wide uppercase hover:bg-gray-50 transition-colors">COMBO</Link>
                     <Link href="/category/kids" onClick={onClose} className="px-5 py-3.5 font-sans text-[13px] font-bold text-black tracking-wide uppercase hover:bg-gray-50 transition-colors">KIDS</Link>
                     <Link href="/category/accessories" onClick={onClose} className="px-5 py-3.5 font-sans text-[13px] font-bold text-black tracking-wide uppercase hover:bg-gray-50 transition-colors">ACCESSORIES</Link>
+                    <Link href="/shop" onClick={onClose} className="px-5 py-3.5 font-sans text-[13px] font-bold text-black tracking-wide uppercase hover:bg-gray-50 transition-colors">SHOP</Link>
                   </>
                 )}
               </div>
